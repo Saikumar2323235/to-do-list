@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height: 100vh;
+display:flex;
+justify-content: center;
+align-items:center;
+background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.box{
+width:350px;
+background:white;
+padding: 25px;
+border-radius:40px;
+text-align:center;
+box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:#f1f5f9;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.weather{
+margin-top:20px;
+padding:15px;
+border-radius:15px;
+background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+color:white;
+}
+
+.weather h1{
+font-size:45px;
+margin:10px 0;
+}
+
+body{
+   height:100vh;
+   background-image:url("https://as1.ftcdn.net/jpg/20/18/94/48/1000_F_2018944827_BW0sOmxTHTX6Z11MTf84C9SZpFOgPba4.jpg");
+   background-size:cover;
+   background-position:center;
+   background-repeat:no-repeat;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Weather App</h2>
+<input type="text" id="city" placeholder="Enter City">
+
+<button onclick="weather()">Search</button>
+
+<div class="weather">
+<h3 id="name"></h3>
+<h1 id="temp"></h1>
+<p id="climate"></p>
+<p id="humidity"></p>
+</div>
+</div>
+
+<script>
+
+let apiKey="466ddaa21a8de191e9f608bd11a56acb";
+
+async function weather(){
+
+let city=document.getElementById("city").value;
+
+let url=`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+let res=await fetch(url);
+
+let data=await res.json();
+
+document.getElementById("name").innerHTML=data.name;
+document.getElementById("temp").innerHTML=data.main.temp+"°C";
+document.getElementById("climate").innerHTML=data.weather[0].main;
+document.getElementById("humidity").innerHTML=
+"Humidity : "+data.main.humidity+"%";
+}
+
+</script>
+
+</body>
+</html>
